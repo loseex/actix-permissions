@@ -1,0 +1,5 @@
+error: permission name must not be empty or whitespace-only
+ --> tests/ui/permissions_empty_name.rs:3:15
+  |
+3 | #[permissions("")]
+  |               ^^

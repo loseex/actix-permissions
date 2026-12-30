@@ -1,0 +1,5 @@
+error: permission mode was specified more than once
+ --> tests/ui/permissions_duplicate_mode.rs:3:44
+  |
+3 | #[permissions("tenant.read", mode = "all", mode = "any")]
+  |                                            ^^^^

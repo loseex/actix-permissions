@@ -49,6 +49,12 @@ async fn any_permission() -> HttpResponse {
     HttpResponse::Ok().finish()
 }
 
+#[permissions("tenant.read")]
+#[actix_web::get("/annotated")]
+async fn annotated_route() -> HttpResponse {
+    HttpResponse::Accepted().finish()
+}
+
 fn provider(decision: AccessDecision) -> (RecordingProvider, Observations) {
     let observations = Arc::new(Mutex::new(Vec::new()));
     (
@@ -104,6 +110,29 @@ async fn any_mode_is_passed_to_provider_without_changing_handler_signature() {
             vec!["tenant.read".to_owned(), "tenant.list".to_owned()],
             PermissionMode::Any,
         )]
+    );
+}
+
+#[actix_web::test]
+async fn permissions_composes_with_actix_route_attribute() {
+    let (provider, observations) = provider(AccessDecision::Allowed);
+    let app = test::init_service(
+        App::new()
+            .app_data(web::Data::new(PermissionConfig::new(provider)))
+            .service(annotated_route),
+    )
+    .await;
+
+    let response = test::call_service(
+        &app,
+        test::TestRequest::get().uri("/annotated").to_request(),
+    )
+    .await;
+
+    assert_eq!(response.status(), actix_web::http::StatusCode::ACCEPTED);
+    assert_eq!(
+        *observations.lock().unwrap(),
+        vec![(vec!["tenant.read".to_owned()], PermissionMode::All)]
     );
 }
 
