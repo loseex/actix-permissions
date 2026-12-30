@@ -1,0 +1,5 @@
+error: `#[permissions]` can only be applied to an async function
+ --> tests/ui/permissions_sync_handler.rs:4:1
+  |
+4 | fn sync_handler() -> actix_web::HttpResponse {
+  | ^^

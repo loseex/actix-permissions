@@ -1,0 +1,5 @@
+error: permission mode must be `"all"` or `"any"`
+ --> tests/ui/permissions_invalid_mode.rs:3:37
+  |
+3 | #[permissions("tenant.read", mode = "sometimes")]
+  |                                     ^^^^^^^^^^^

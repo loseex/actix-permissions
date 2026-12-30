@@ -25,7 +25,7 @@ impl PermissionProvider for StaticProvider {
 async fn protected(request: HttpRequest, calls: web::Data<AtomicUsize>) -> HttpResponse {
     let required = [Permission::new("tenant.read").unwrap()];
     if let Err(response) = authorize_request(&request, &required, PermissionMode::default()).await {
-        return response;
+        return *response;
     }
 
     calls.fetch_add(1, Ordering::SeqCst);

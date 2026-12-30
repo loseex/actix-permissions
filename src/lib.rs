@@ -7,6 +7,7 @@ mod permissions;
 mod provider;
 mod response;
 
+pub use actix_permissions_macros::permissions;
 pub use config::PermissionConfig;
 pub use error::ProviderError;
 #[doc(hidden)]

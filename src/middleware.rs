@@ -11,9 +11,9 @@ pub async fn authorize_request(
     request: &HttpRequest,
     permissions: &[Permission],
     mode: PermissionMode,
-) -> Result<(), HttpResponse> {
+) -> Result<(), Box<HttpResponse>> {
     let Some(config) = request.app_data::<web::Data<PermissionConfig>>() else {
-        return Err(response::internal_error());
+        return Err(Box::new(response::internal_error()));
     };
 
     match config
@@ -22,8 +22,10 @@ pub async fn authorize_request(
         .await
     {
         Ok(AccessDecision::Allowed) => Ok(()),
-        Ok(AccessDecision::Unauthenticated) => Err(config.unauthenticated_response(request)),
-        Ok(AccessDecision::Denied) => Err(config.denied_response(request)),
-        Err(_) => Err(config.provider_error_response(request)),
+        Ok(AccessDecision::Unauthenticated) => {
+            Err(Box::new(config.unauthenticated_response(request)))
+        }
+        Ok(AccessDecision::Denied) => Err(Box::new(config.denied_response(request))),
+        Err(_) => Err(Box::new(config.provider_error_response(request))),
     }
 }
