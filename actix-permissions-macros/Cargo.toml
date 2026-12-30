@@ -2,6 +2,10 @@
 name = "actix-permissions-macros"
 version = "0.1.0"
 edition = "2024"
+description = "Procedural permission-check attribute for Actix Web applications."
+license = "MIT"
+repository = "https://github.com/loseex/actix-permissions"
+keywords = ["actix-web", "authorization", "proc-macro"]
 
 [lib]
 proc-macro = true

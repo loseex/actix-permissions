@@ -2,11 +2,16 @@
 name = "actix-permissions"
 version = "0.1.0"
 edition = "2024"
+description = "Storage-agnostic authorization for Actix Web with declarative permission checks."
+license = "MIT"
+repository = "https://github.com/loseex/actix-permissions"
+readme = "README.md"
+keywords = ["actix-web", "authorization", "permissions"]
 
 [dependencies]
 actix-web = "4"
 async-trait = "0.1"
-actix-permissions-macros = { path = "actix-permissions-macros" }
+actix-permissions-macros = { path = "actix-permissions-macros", version = "0.1.0" }
 
 [dev-dependencies]
 trybuild = "1"
