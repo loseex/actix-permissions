@@ -1,5 +1,7 @@
 //! Declarative, fail-closed permission checks for Actix Web handlers.
 
+extern crate self as actix_permissions;
+
 mod config;
 mod error;
 mod middleware;

@@ -219,7 +219,10 @@ fn unique_request_name(handler_arguments: &[Ident]) -> Ident {
 
 fn crate_path(package: &str, fallback: &str) -> TokenStream2 {
     match crate_name(package) {
-        Ok(FoundCrate::Itself) => quote!(crate),
+        Ok(FoundCrate::Itself) => {
+            let identifier = Ident::new(fallback, Span::call_site());
+            quote!(::#identifier)
+        }
         Ok(FoundCrate::Name(name)) => {
             let identifier = Ident::new(&name.replace('-', "_"), Span::call_site());
             quote!(::#identifier)
