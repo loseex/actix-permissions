@@ -2,7 +2,7 @@ use std::sync::Arc;
 
 use actix_web::{HttpRequest, HttpResponse};
 
-use crate::PermissionProvider;
+use crate::{PermissionProvider, response};
 
 type ResponseFactory = Arc<dyn Fn(&HttpRequest) -> HttpResponse + Send + Sync>;
 
@@ -22,9 +22,9 @@ impl PermissionConfig {
     pub fn new(provider: impl PermissionProvider) -> Self {
         Self {
             provider: Arc::new(provider),
-            unauthenticated_response: Arc::new(|_| HttpResponse::Unauthorized().finish()),
-            denied_response: Arc::new(|_| HttpResponse::Forbidden().finish()),
-            provider_error_response: Arc::new(|_| HttpResponse::InternalServerError().finish()),
+            unauthenticated_response: Arc::new(|_| response::unauthenticated()),
+            denied_response: Arc::new(|_| response::denied()),
+            provider_error_response: Arc::new(|_| response::internal_error()),
         }
     }
 
