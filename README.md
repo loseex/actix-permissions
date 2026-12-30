@@ -8,7 +8,7 @@ Add the library and Actix Web to your application. Provider implementations also
 
 ```toml
 [dependencies]
-actix-permissions = "0.1"
+actix-permissions = { git = "https://github.com/loseex/actix-permissions", branch = "stable" }
 actix-web = "4"
 async-trait = "0.1"
 ```
